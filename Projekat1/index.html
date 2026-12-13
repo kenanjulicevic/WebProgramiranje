@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akvarijum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Akvarijum</h1>
+
+  <div class="toolbar">
+    <label for="backgroundColor">Boja pozadine:</label>
+    <input type="color" id="backgroundColor" value="#061e35">
+
+    <button id="resetBackground">Resetuj pozadinu</button>
+    <button id="addImageBtn">+Dodaj ribicu</button>
+    <button id="addStuffBtn">+Dodaj dekoraciju</button>
+    <button id="saveBtn">Spremi akvarijum</button>
+    <button id="clearBtn">Isprazni akvarijum</button>
+    <button id="saveAsPNG">Snimi kao PNG</button>
+    <button data-html2canvas-ignore="true" onclick="generatePDF()">Preuzmi kao PDF</button>
+  </div>
+
+  <div id="board"></div>
+
+  <footer>
+    <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="javascript.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+/* General page styling */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(135deg, #061e35, #0b4960, #087e8b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  height: auto;
+  overflow: auto;
+}
+
+h1 {
+  margin-top: 15px;
+  color: #e0f7fa;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  letter-spacing: 1px;
+}
+
+/* Toolbar */
+.toolbar {
+  background: rgba(224, 247, 250, 0.95);
+  padding: 12px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  display: flex;
+  gap: 10px;
+  margin: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Buttons */
+button {
+  background: #087e8b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #075c6b;
+  transform: translateY(-2px);
+}
+
+/* Aquarium workspace */
+#board {
+    position: relative;
+    width: 90%;
+    height: 500px;
+    flex-grow: 0;
+    flex-shrink: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(180, 240, 255, 0.35),
+      transparent 60%
+    ),
+    linear-gradient(
+      to bottom,
+      #36b9ce,
+      #087eaa 55%,
+      #064b75
+    );
+
+  border: 5px solid #b5e5e8;
+  border-radius: 18px;
+
+  box-shadow:
+    inset 0 0 35px rgba(0, 20, 50, 0.35),
+    0 8px 25px rgba(0, 0, 0, 0.35);
+
+  overflow: hidden;
+}
+
+/* Sand at the bottom */
+#board::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+
+  background: linear-gradient(
+    to bottom,
+    #e9d29b,
+    #c6a66b
+  );
+
+  border-radius: 0 0 12px 12px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Aquarium elements */
+.note, .quote, .pinned-img {
+  position: absolute;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: move;
+  user-select: none;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  transition: transform 0.1s ease;
+  z-index: 1;
+}
+
+/* Sticky note colors */
+.note.color1 { background: #fff3a6; }
+.note.color2 { background: #ffb8b8; }
+.note.color3 { background: #b2f2e8; }
+.note.color4 { background: #f8d9a0; }
+.note.color5 { background: #d6c2ff; }
+.note.color6 { background: #c5f1b5; }
+
+/* Editable elements */
+.note[contenteditable="true"] {
+  outline: none;
+  min-width: 100px;
+  min-height: 60px;
+  font-size: 14px;
+}
+
+/* Quotes */
+.quote {
+  font-family: "Georgia", serif;
+  color: #07516a;
+  background: #e0f7fa;
+  font-style: italic;
+  text-align: center;
+  width: 200px;
+}
+
+/* Images */
+.pinned-img img {
+  width: 120px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Footer */
+footer {
+  font-size: 13px;
+  color: #e0f7fa;
+  margin: 10px;
+}
+
+/* Delete button */
+.delete-btn {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: #d62828;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  z-index: 1000;
+
+  transition: opacity 0.2s ease,
+              color 0.2s ease,
+              transform 0.1s ease;
+
+  text-shadow: 1px 1px 2px white;
+}
+
+/* Show delete button on hover */
+.note:hover .delete-btn,
+.pinned-img:hover .delete-btn,
+.quote:hover .delete-btn {
+  opacity: 1;
+}
+
+/* Delete button hover effects */
+.delete-btn:hover {
+  color: #ff0000;
+  transform: scale(1.15);
+  background: transparent !important;
+}
+
+/* Remove unwanted outlines */
+.note a,
+.quote a {
+  background: transparent !important;
+  outline: none;
+}
+
+.quote:focus,
+.quote .delete-btn:focus,
+.note .delete-btn:focus {
+  outline: none;
+}
+
+/* Image shadow */
+.pinned-img {
+  box-shadow: none;
+}
