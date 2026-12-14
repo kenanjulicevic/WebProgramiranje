@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akvarijum</title>
+    <link rel="stylesheet" href="style_akvarijum.css" />
+</head>
+<body>
+    <h1>Akvarijum</h1>
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <label for="backgroundColor">Boja pozadine:</label>
+        <input type="color" id="backgroundColor" value="#061e35">
+        <button id="resetBackground">Resetuj pozadinu</button>
+        <button id="addImageBtn">+ Dodaj ribicu</button>
+        <button id="addStuffBtn">+ Dodaj dekoraciju</button>
+        <button id="saveBtn">Spremi akvarijum</button>
+        <button id="clearBtn">Isprazni akvarijum</button>
+        <button id="saveAsPNG">Snimi kao PNG</button>
+        <button id="openMailModal">Pošalji na email</button>
+        <button data-html2canvas-ignore="true" onclick="generatePDF()">Preuzmi kao PDF</button>
+    </div>
+
+    <!-- Email popup -->
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeMailModal">&times;</span>
+            <h3>Pošalji akvarijum na email</h3>
+            <p>Unesite email adresu na koju želite poslati akvarijum.</p>
+            <form id="mailForm">
+                <label for="email">Email adresa:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="ime@example.com"
+                    required
+                />
+                <button type="submit">Pošalji</button>
+            </form>
+          </div>
+    </div>
+
+    <!-- Aquarium workspace -->
+    <div id="board"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla
+        </p>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="javascript.js"></script>
+
+</body>
+</html>

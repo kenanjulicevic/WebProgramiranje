@@ -206,3 +206,57 @@ footer {
 .pinned-img {
   box-shadow: none;
 }
+
+
+/* Email Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    background: #e0f7fa;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    max-width: 85%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: #07516a;
+}
+
+.modal-content p {
+    color: #333;
+}
+
+.modal-content input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 12px 0;
+    border: 1px solid #087e8b;
+    border-radius: 7px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #07516a;
+}
