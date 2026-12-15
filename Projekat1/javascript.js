@@ -17,21 +17,65 @@ const closeMailModal = document.getElementById("closeMailModal");
 const mailForm = document.getElementById("mailForm");
 
 
-//Slike
 
-const sampleImages = [
-    "pics/swordfih.jpg",
-    "pics/fih1.png",
-    "pics/goldfih.jpg",
-    "pics/mosasaur.png",
-    "pics/shrim.jpg"
+const ribe = [
+    {
+    source: "pics/swordfih.png",
+    zone: "bottom",
+    },
+    {
+    source: "pics/fih1.png",
+    zone: "surface",
+    },
+    {
+    source: "pics/goldfih.png",
+    zone: "surface",
+    },
+    {
+    source: "pics/mosasaur.png",
+    zone: "surface",
+    },
+    {
+    source: "pics/shrim.png",
+    zone: "middle",
+    }
 ];
 
-const sampleImages2 = [
-    "pics/algea.webp",
+const korali = [
+    "pics/algea.png",
     "pics/coral.png",
     "pics/seaweed.png"
 ];
+
+function getSpawnPosition(zone) {
+    const boardHeight = board.clientHeight;
+    const boardWidth = board.clientWidth;
+
+    const positions = {
+        surface: {
+            minY: 0.05,
+            maxY: 0.25
+        },
+        middle: {
+            minY: 0.35,
+            maxY: 0.60
+        },
+        bottom: {
+            minY: 0.70,
+            maxY: 0.85
+        }
+    };
+
+    const selectedZone = positions[zone];
+
+    return {
+        x: Math.random() * (boardWidth - 120),
+        y: boardHeight * (
+            selectedZone.minY +
+            Math.random() * (selectedZone.maxY - selectedZone.minY)
+        )
+    };
+}
 
 
 //Povlacenje i brisanje elemenata
@@ -79,23 +123,26 @@ function makeDraggable(el) {
 //Dodavanje ribica
 
 addImageBtn.addEventListener("click", () => {
+
+    const selectedFish = ribe[
+        Math.floor(Math.random() * ribe.length)
+    ];
+
+    const positions = getSpawnPosition(selectedFish.zone);
+
     const div = document.createElement("div");
 
     div.className = "pinned-img";
-    div.style.left = Math.random() * 400 + "px";
-    div.style.top = Math.random() * 250 + "px";
+    div.style.left = positions.x + "px";
+    div.style.top = positions.y + "px";
 
     const img = document.createElement("img");
-
-    img.src = sampleImages[
-        Math.floor(Math.random() * sampleImages.length)
-    ];
+    img.src = selectedFish.source;
 
     div.appendChild(img);
     makeDraggable(div);
     board.appendChild(div);
 });
-
 
 //Dodavanje dekoracija
 
@@ -108,8 +155,8 @@ addStuffBtn.addEventListener("click", () => {
 
     const img = document.createElement("img");
 
-    img.src = sampleImages2[
-        Math.floor(Math.random() * sampleImages2.length)
+    img.src = korali[
+        Math.floor(Math.random() * korali.length)
     ];
 
     div.appendChild(img);
