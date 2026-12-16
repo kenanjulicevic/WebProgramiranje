@@ -17,7 +17,7 @@ const closeMailModal = document.getElementById("closeMailModal");
 const mailForm = document.getElementById("mailForm");
 
 
-
+//Slike za ribice
 const ribe = [
     {
     source: "pics/swordfih.png",
@@ -41,10 +41,20 @@ const ribe = [
     }
 ];
 
+//Slike za koral i morsku travu
 const korali = [
-    "pics/algea.png",
-    "pics/coral.png",
-    "pics/seaweed.png"
+    {
+    source: "pics/algea.png",
+    zone: "bottom",
+    },
+    {
+    source: "pics/coral.png",
+    zone: "bottom",
+    },
+    {
+    source:"pics/seaweed.png",
+    zone: "bottom",
+    }
 ];
 
 function getSpawnPosition(zone) {
@@ -120,7 +130,7 @@ function makeDraggable(el) {
 }
 
 
-//Dodavanje ribica
+//Dodavanje ribica rasporedjeni na 3 djela
 
 addImageBtn.addEventListener("click", () => {
 
@@ -144,20 +154,23 @@ addImageBtn.addEventListener("click", () => {
     board.appendChild(div);
 });
 
-//Dodavanje dekoracija
+//Dodavanje dekoracija gdje im je spawn point dno odnosno bottom
 
 addStuffBtn.addEventListener("click", () => {
+    const selectedCoral = korali[
+        Math.floor(Math.random() * korali.length)
+    ];
+
+    const positions = getSpawnPosition(selectedCoral.zone);
+
     const div = document.createElement("div");
 
     div.className = "pinned-img";
-    div.style.left = Math.random() * 400 + "px";
-    div.style.top = Math.random() * 250 + "px";
+    div.style.left = positions.x + "px";
+    div.style.top = positions.y + "px";
 
     const img = document.createElement("img");
-
-    img.src = korali[
-        Math.floor(Math.random() * korali.length)
-    ];
+    img.src = selectedCoral.source;
 
     div.appendChild(img);
     makeDraggable(div);
@@ -314,7 +327,7 @@ resetBackground.addEventListener("click", function() {
 });
 
 
-// ======= EMAIL POPUP =======
+// EMAIL POPUP 
 
 // Otvaranje popup prozora
 openMailModal.addEventListener("click", () => {

@@ -1,5 +1,5 @@
 
-/* General page styling */
+
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, sans-serif;
@@ -32,7 +32,7 @@ h1 {
   z-index: 2;
 }
 
-/* Buttons */
+/* Dugme */
 button {
   background: #087e8b;
   color: white;
@@ -80,7 +80,7 @@ button:hover {
   overflow: hidden;
 }
 
-/* Sand at the bottom */
+/*Pjesak na dnu*/
 #board::after {
   content: "";
   position: absolute;
@@ -100,7 +100,7 @@ button:hover {
   pointer-events: none;
 }
 
-/* Aquarium elements */
+/* Elementi akvarijuma */
 .note, .quote, .pinned-img {
   position: absolute;
   padding: 10px;
@@ -114,14 +114,6 @@ button:hover {
   z-index: 1;
 }
 
-/* Sticky note colors */
-.note.color1 { background: #fff3a6; }
-.note.color2 { background: #ffb8b8; }
-.note.color3 { background: #b2f2e8; }
-.note.color4 { background: #f8d9a0; }
-.note.color5 { background: #d6c2ff; }
-.note.color6 { background: #c5f1b5; }
-
 /* Editable elements */
 .note[contenteditable="true"] {
   outline: none;
@@ -130,17 +122,7 @@ button:hover {
   font-size: 14px;
 }
 
-/* Quotes */
-.quote {
-  font-family: "Georgia", serif;
-  color: #07516a;
-  background: #e0f7fa;
-  font-style: italic;
-  text-align: center;
-  width: 200px;
-}
-
-/* Images */
+/* Slike */
 .pinned-img img {
   width: 120px;
   height: auto;
@@ -154,7 +136,7 @@ footer {
   margin: 10px;
 }
 
-/* Delete button */
+/* Delete dugme */
 .delete-btn {
   position: absolute;
   top: 2px;
@@ -187,19 +169,6 @@ footer {
   color: #ff0000;
   transform: scale(1.15);
   background: transparent !important;
-}
-
-/* Remove unwanted outlines */
-.note a,
-.quote a {
-  background: transparent !important;
-  outline: none;
-}
-
-.quote:focus,
-.quote .delete-btn:focus,
-.note .delete-btn:focus {
-  outline: none;
 }
 
 /* Image shadow */
